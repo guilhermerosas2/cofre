@@ -2,220 +2,135 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
 <title>Cofre de senhas</title>
-<meta name="claude:search" content="Cofre de senhas protegido por senha mestra, com criptografia no navegador. Permite guardar, buscar, copiar e gerar senhas e fazer backup. Visual verde escuro e latão, também chamado de gerenciador de senhas.">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1ef;--card:#fff;--ink:#13221f;--mut:#5b6b67;--line:#d5ddda;--acc:#0f4c43;--on:#fff;--brass:#a8823a;--bad:#a3332b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1715;--card:#14231f;--ink:#e7eeeb;--mut:#93a59f;--line:#27403a;--acc:#d2ac62;--on:#14231f;--brass:#d2ac62;--bad:#f08d84;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1715;--card:#14231f;--ink:#e7eeeb;--mut:#93a59f;--line:#27403a;--acc:#d2ac62;--on:#14231f;--brass:#d2ac62;--bad:#f08d84;color-scheme:dark}
+:root{--bg:#eef1ef;--card:#fff;--ink:#13221f;--mut:#5b6b67;--line:#d5ddda;--acc:#0f4c43;--on:#fff;--bad:#a3332b;--brass:#a8823a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1715;--card:#14231f;--ink:#e7eeeb;--mut:#93a59f;--line:#27403a;--acc:#d2ac62;--on:#14231f;--bad:#f08d84;--brass:#d2ac62;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Schibsted Grotesk',system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 [hidden]{display:none!important}
-main{max-width:720px;margin:auto;padding:28px 18px}
-h1{font-size:1.7rem;margin:0 0 6px;letter-spacing:-.01em}
-p{margin:0 0 14px;color:var(--mut)}
-input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 12px;margin-bottom:10px}
-button,label.btn{font:inherit;font-weight:500;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:9px 14px;display:inline-block}
+main{max-width:960px;margin:auto;padding:24px 16px}
+main.box{max-width:420px;margin-top:6vh;background:#0c332d;color:#f1ede2;border:1px solid #a8823a;border-radius:20px;padding:32px 24px}
+.box p{color:#b9cbc5}
+h1{font-size:1.6rem;margin:0 0 8px}
+input,textarea,select{width:100%;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:11px;margin-bottom:10px}
+button,label.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;color:inherit;border-radius:8px;padding:8px 13px;display:inline-block}
 button.go{background:var(--acc);color:var(--on);border-color:var(--acc)}
-button:disabled{opacity:.5;cursor:default}
+.box .go{width:100%;background:#d2ac62;border-color:#d2ac62;color:#14231f;margin-bottom:10px;font-weight:700}
+button:disabled{opacity:.5}
 :focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-#gate{max-width:380px;text-align:center;padding-top:6vh}
-#gate .go{width:100%;margin-bottom:12px}
-#dial{width:132px;height:132px;margin-bottom:18px;color:var(--brass);transition:transform .7s cubic-bezier(.3,.7,.2,1)}
-.open #dial{transform:rotate(220deg)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-#list{list-style:none;padding:0;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:12px}
-#list li{padding:14px 16px;border-bottom:1px solid var(--line)}
-#list li:last-child{border:0}
-#list b{display:block;overflow-wrap:anywhere}
-#list small{color:var(--mut);display:block;overflow-wrap:anywhere;margin-bottom:8px}
-#list code{display:block;margin-bottom:8px;overflow-wrap:anywhere;font-size:1rem}
-#list button{padding:5px 10px;font-size:.88rem}
-dialog{width:min(440px,94vw);border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:22px}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--brass);padding-bottom:12px;margin-bottom:16px}
+ul{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-wrap:anywhere}
+li b,li small,li code{display:block;margin-bottom:6px}
+li small{color:var(--mut)}
+.warn{color:var(--bad)}
+[aria-pressed=true]{background:var(--acc);color:var(--on)}
+dialog{width:min(440px,94vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px}
 dialog::backdrop{background:#0008}
-dialog input,dialog textarea{background:var(--bg)}
-#msg,#emsg{color:var(--bad);min-height:1.5em;margin:6px 0}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:0;margin-bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;z-index:9}
-@media(prefers-reduced-motion:reduce){#dial{transition:none}}
+.err{min-height:1.5em;color:var(--bad);margin:8px 0}
+.box .err{color:#ffb4ab}
 </style>
 </head>
 <body>
-<main id="gate">
-<svg id="dial" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="46" stroke-width="2"/><circle cx="50" cy="50" r="39" stroke-width="7" stroke-dasharray="1 5.12"/><circle cx="50" cy="50" r="22" stroke-width="3"/><path d="M50 28V8M50 50l16 12M50 50l-16 12" stroke-width="4" stroke-linecap="round"/></svg>
-<h1 id="gt">Abrindo o cofre</h1>
-<p id="gp">Carregando seus dados.</p>
-<div id="gf" hidden>
+<main class="box" id="auth">
+<h1>Entre na sua conta</h1>
+<p>Use a mesma conta no computador e no celular.</p>
+<input id="em" type="email" placeholder="E-mail" aria-label="E-mail" autocomplete="email">
+<input id="pw" type="password" placeholder="Senha da conta" aria-label="Senha da conta" autocomplete="current-password">
+<button class="go" id="login">Entrar</button>
+<button id="signup">Criar conta</button>
+<div class="err" id="amsg" role="alert"></div>
+</main>
+<main class="box" id="gate" hidden>
+<h1 id="gt"></h1>
+<p id="gp"></p>
 <input id="m1" type="password" placeholder="Senha mestra" aria-label="Senha mestra" autocomplete="off">
 <input id="m2" type="password" placeholder="Repita a senha mestra" aria-label="Repita a senha mestra" autocomplete="off">
-<button class="go" id="enter">Abrir cofre</button>
-<label class="btn" id="rest">Restaurar um backup<input id="file" type="file" accept=".json" hidden></label>
-</div>
-<div id="msg" role="alert"></div>
+<button class="go" id="enter"></button>
+<div class="row"><label class="btn" id="rest">Restaurar backup<input id="file" type="file" accept=".json" hidden></label><button class="out">Sair da conta</button></div>
+<div class="err" id="msg" role="alert"></div>
 </main>
-
 <main id="vault" hidden>
-<header><h1>Cofre de senhas</h1><div class="row"><button id="bk">Baixar backup</button><button id="lock">Trancar</button></div></header>
-<div class="row"><input id="q" placeholder="Buscar por site ou usuário" aria-label="Buscar" style="flex:1;min-width:200px;margin:0"><button class="go" id="new">Adicionar senha</button></div>
+<header><h1>Cofre de senhas</h1><div class="row"><button id="bk">Baixar backup</button><button id="lock">Trancar</button><button class="out">Sair da conta</button></div></header>
+<div class="row"><input id="q" placeholder="Buscar" aria-label="Buscar" style="flex:1;min-width:200px;margin:0"><button class="go" id="new">Adicionar senha</button></div>
+<div class="row" id="chips" style="margin-top:12px"></div>
 <ul id="list"></ul>
-<p id="where"></p>
+<div class="err" id="vmsg" role="status"></div>
 </main>
-
 <dialog id="dlg">
-<h1 id="dt">Nova senha</h1>
+<h1 id="dt"></h1>
 <input id="fn" placeholder="Site ou aplicativo" aria-label="Site ou aplicativo">
 <input id="fu" placeholder="Usuário ou e-mail" aria-label="Usuário ou e-mail" autocomplete="off">
+<p><label><input id="fg" type="checkbox" style="width:auto;margin:0 6px 0 0">Entro nesse site com o Google</label></p>
 <input id="fp" placeholder="Senha" aria-label="Senha" autocomplete="off">
-<div class="row" style="margin-bottom:10px"><button id="gen">Gerar senha forte</button></div>
-<textarea id="fo" rows="2" placeholder="Observação (opcional)" aria-label="Observação"></textarea>
-<div id="emsg" role="alert"></div>
+<p><button id="gen">Gerar senha forte</button></p>
+<select id="fc" aria-label="Categoria"><option>Pessoal</option><option>Trabalho</option><option>Estudo</option><option>Banco</option></select>
+<textarea id="fo" rows="2" placeholder="Observação" aria-label="Observação"></textarea>
+<div class="err" id="emsg" role="alert"></div>
 <div class="row"><button class="go" id="save">Salvar</button><button id="cancel">Cancelar</button></div>
 </dialog>
-<div id="toast" role="status" hidden></div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const $=i=>document.getElementById(i), enc=new TextEncoder(), dec=new TextDecoder();
-const b64=a=>{let s='';new Uint8Array(a).forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
-const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-let store, dl, meta=null, raw={}, items=[], key=null, editing=null, idle, tt;
-
-async function derive(pw,salt){
-  const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
-  return crypto.subtle.deriveKey({name:'PBKDF2',salt:un(salt),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
-}
+const sb=supabase.createClient('https://jgxfrrwbcdyacsnmtgqr.supabase.co','sb_publishable_F6JlkDwwRLkWDFq2oTcjQg_f3Cg-0Od');
+const $=i=>document.getElementById(i),enc=new TextEncoder(),dec=new TextDecoder();
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let raw={},items=[],key=null,editing=null,idle,filter='Todas';
+function show(id){['auth','gate','vault'].forEach(x=>$(x).hidden=x!==id)}
+async function derive(pw,salt){const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:un(salt),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function seal(o,k){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(o))))}}
-async function open_(d,k){return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(d.iv)},k,un(d.ct))))}
-
-async function connect(){
-  let db,user;
-  try{
-    if(window.claude){[db,user,dl]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('downloads')])}
-  }catch(e){}
-  if(db&&user){
-    const root='data/users/'+await user.id();
-    $('where').textContent='Salvo criptografado na sua área privada deste site. O cofre tranca sozinho após 3 minutos sem uso.';
-    return{
-      async load(){const s=await db.collection(root).get();if(!s.docs.length&&s.metadata&&s.metadata.fromCache)throw 0;const o={};s.docs.forEach(d=>o[d.id]={...d.data()});return o},
-      set:(id,v)=>db.doc(root+'/'+id).set(v),
-      del:id=>db.doc(root+'/'+id).delete()
-    };
-  }
-  $('where').textContent='Salvo criptografado somente neste navegador. Faça backups com frequência.';
-  const read=()=>JSON.parse(localStorage.getItem('cofre')||'{}');
-  const write=o=>localStorage.setItem('cofre',JSON.stringify(o));
-  return{async load(){return read()},async set(id,v){const o=read();o[id]=v;write(o)},async del(id){const o=read();delete o[id];write(o)}};
-}
-
-function gate(){
-  const novo=!meta;
-  $('gt').textContent=novo?'Crie sua senha mestra':'Cofre trancado';
-  $('gp').textContent=novo?'Use pelo menos 12 caracteres. Se você esquecer essa senha, ninguém consegue recuperar o que está no cofre.':'Digite sua senha mestra para abrir.';
-  $('m2').hidden=$('rest').hidden=!novo;
-  $('enter').textContent=novo?'Criar cofre':'Abrir cofre';
-  $('gf').hidden=false;
-}
-
-async function enter(){
-  const pw=$('m1').value;$('msg').textContent='';
-  if(!meta&&(pw.length<12||pw!==$('m2').value)){$('msg').textContent=pw.length<12?'A senha precisa de 12 caracteres ou mais.':'As duas senhas não são iguais.';return}
-  $('enter').disabled=true;
-  try{
-    if(!meta){
-      const salt=b64(crypto.getRandomValues(new Uint8Array(16))), k=await derive(pw,salt);
-      const m={salt,...await seal('ok',k)};
-      try{await store.set('meta',m)}catch(e){$('msg').textContent='Não foi possível salvar. Verifique a conexão e tente de novo.';return}
-      meta=m;key=k;
-    }else{
-      const k=await derive(pw,meta.salt);
-      try{await open_(meta,k)}catch(e){$('msg').textContent='Senha mestra incorreta.';return}
-      key=k;
-    }
-    items=[];
-    for(const [id,d] of Object.entries(raw))if(id!=='meta'){try{items.push({id,...await open_(d,key)})}catch(e){}}
-    $('m1').value=$('m2').value='';
-    $('gate').classList.add('open');
-    setTimeout(()=>{$('gate').hidden=true;$('vault').hidden=false;render();touch()},600);
-  }finally{$('enter').disabled=false}
-}
-
-function lock(){
-  key=null;items=[];clearTimeout(idle);$('list').textContent='';$('q').value='';
-  if($('dlg').open)$('dlg').close();
-  ['fn','fu','fp','fo'].forEach(i=>$(i).value='');
-  $('vault').hidden=true;$('gate').hidden=false;$('gate').classList.remove('open');gate();
-}
+async function unseal(d,k){return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(d.iv)},k,un(d.ct))))}
+async function load(){const{data,error}=await sb.from('cofre_items').select('id,iv,ct,salt');if(error)throw error;raw={};data.forEach(({id,...d})=>raw[id]=d)}
+async function put(id,d){const t=sb.from('cofre_items'),row={id,iv:d.iv,ct:d.ct,salt:d.salt||null};const{error}=await(id==='meta'?t.insert(row):t.upsert(row,{onConflict:'user_id,id'}));if(error)throw error}
+async function decryptAll(){const out=[];for(const[id,d]of Object.entries(raw))if(id!=='meta'){try{out.push({id,...await unseal(d,key)})}catch(e){}}items=out}
+function gate(){const n=!raw.meta;show('gate');$('gt').textContent=n?'Crie sua senha mestra':'Cofre trancado';$('gp').textContent=n?'Ela protege suas senhas e deve ser diferente da senha da conta. Use 12 caracteres ou mais. Se esquecer, não há como recuperar.':'Digite sua senha mestra.';$('m2').hidden=$('rest').hidden=!n;$('enter').textContent=n?'Criar cofre':'Abrir cofre'}
+async function open(){try{await load();gate()}catch(e){$('amsg').textContent='Não foi possível carregar o cofre. Recarregue a página.'}}
+async function auth(create){const email=$('em').value.trim(),password=$('pw').value;$('amsg').textContent='';if(!email||password.length<8){$('amsg').textContent='Informe o e-mail e uma senha com 8 caracteres ou mais.';return}
+$('login').disabled=$('signup').disabled=true;
+const{data,error}=create?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin}}):await sb.auth.signInWithPassword({email,password});
+$('login').disabled=$('signup').disabled=false;
+if(error){$('amsg').textContent=/not confirmed/i.test(error.message)?'Confirme seu e-mail antes de entrar.':/invalid login/i.test(error.message)?'E-mail ou senha incorretos.':'Erro: '+error.message;return}
+if(!data.session){$('amsg').textContent='Abra o link que chegou no seu e-mail e depois volte aqui para entrar. Se já tinha conta, clique em Entrar.';return}
+$('pw').value='';open()}
+async function enter(){const pw=$('m1').value,n=!raw.meta;$('msg').textContent='';if(n&&(pw.length<12||pw!==$('m2').value)){$('msg').textContent=pw.length<12?'Use 12 caracteres ou mais.':'As senhas não são iguais.';return}
+$('enter').disabled=true;
+try{if(n){const salt=b64(crypto.getRandomValues(new Uint8Array(16))),k=await derive(pw,salt),m={salt,...await seal('ok',k)};await put('meta',m);raw.meta=m;key=k}else{const k=await derive(pw,raw.meta.salt);try{await unseal(raw.meta,k)}catch(e){$('msg').textContent='Senha mestra incorreta.';return}await load();key=k}
+await decryptAll();$('m1').value=$('m2').value='';show('vault');render();touch()}catch(e){$('msg').textContent='Falha de conexão. Recarregue e tente de novo.'}finally{$('enter').disabled=false}}
+function lock(){key=null;items=[];clearTimeout(idle);$('list').textContent=$('chips').textContent='';['q','fn','fu','fp','fo'].forEach(i=>$(i).value='');if($('dlg').open)$('dlg').close();gate()}
 function touch(){if(!key)return;clearTimeout(idle);idle=setTimeout(lock,180000)}
-function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2200)}
-async function copy(t,what){try{await navigator.clipboard.writeText(t);toast(what+' copiado')}catch(e){toast('Não deu para copiar. Use o botão Mostrar.')}}
 function el(tag,text,parent){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
-
-function render(){
-  const q=$('q').value.toLowerCase(), ul=$('list');ul.textContent='';
-  const found=items.filter(i=>(i.n+' '+i.u).toLowerCase().includes(q)).sort((a,b)=>a.n.localeCompare(b.n));
-  if(!found.length)el('li',items.length?'Nada encontrado com essa busca.':'Seu cofre está vazio. Clique em "Adicionar senha" para começar.',ul);
-  found.forEach(i=>{
-    const li=el('li','',ul);el('b',i.n,li);el('small',[i.u,i.o].filter(Boolean).join(' / '),li);
-    const code=el('code','••••••••••',li), r=el('div','',li);r.className='row';
-    el('button','Copiar senha',r).onclick=()=>copy(i.p,'Senha');
-    if(i.u)el('button','Copiar usuário',r).onclick=()=>copy(i.u,'Usuário');
-    const s=el('button','Mostrar',r);s.onclick=()=>{const on=s.textContent==='Mostrar';code.textContent=on?i.p:'••••••••••';s.textContent=on?'Ocultar':'Mostrar'};
-    el('button','Editar',r).onclick=()=>edit(i);
-    const d=el('button','Excluir',r);d.onclick=async()=>{
-      if(d.textContent==='Excluir'){d.textContent='Confirmar exclusão';return}
-      try{await store.del(i.id);delete raw[i.id];items=items.filter(x=>x!==i);render()}catch(e){toast('Não foi possível excluir')}
-    };
-  });
-}
-function edit(i){
-  editing=i;$('dt').textContent=i?'Editar senha':'Nova senha';$('emsg').textContent='';
-  $('fn').value=i?i.n:'';$('fu').value=i?i.u:'';$('fp').value=i?i.p:'';$('fo').value=i?i.o:'';
-  $('dlg').showModal();
-}
-async function save(){
-  const v={n:$('fn').value.trim(),u:$('fu').value.trim(),p:$('fp').value,o:$('fo').value.trim()};
-  if(!v.n||!v.p){$('emsg').textContent='Preencha o site e a senha.';return}
-  const id=editing?editing.id:'i'+crypto.randomUUID();
-  $('save').disabled=true;
-  try{
-    const d=await seal(v,key);await store.set(id,d);raw[id]=d;
-    items=items.filter(x=>x.id!==id).concat({id,...v});$('dlg').close();render();toast('Senha salva');
-  }catch(e){$('emsg').textContent='Não foi possível salvar. Tente de novo.'}
-  finally{$('save').disabled=false}
-}
-function gen(){
-  const set='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*?-_', max=256-256%set.length;
-  let s='';while(s.length<20){const [n]=crypto.getRandomValues(new Uint8Array(1));if(n<max)s+=set[n%set.length]}
-  $('fp').value=s;
-}
-async function backup(){
-  const data=JSON.stringify(raw.meta?raw:{meta,...raw}), filename='cofre-backup.json';
-  try{
-    if(dl)await dl.save({filename,data});
-    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}
-  }catch(e){toast('Backup não foi salvo')}
-}
-$('file').onchange=async e=>{
-  const f=e.target.files[0];if(!f||meta)return;
-  try{
-    const o=JSON.parse(await f.text());if(!o.meta||!o.meta.salt)throw 0;
-    for(const [id,d] of Object.entries(o))if(id!=='meta')await store.set(id,d);
-    await store.set('meta',o.meta);raw=o;meta=o.meta;gate();
-  }catch(x){$('msg').textContent='Não consegui restaurar esse arquivo.'}
-};
-
-$('enter').onclick=enter;
-['m1','m2'].forEach(i=>$(i).onkeydown=e=>{if(e.key==='Enter')enter()});
-$('lock').onclick=lock;$('new').onclick=()=>edit(null);$('cancel').onclick=()=>$('dlg').close();
-$('save').onclick=save;$('gen').onclick=gen;$('bk').onclick=backup;$('q').oninput=render;
-['pointerdown','keydown'].forEach(ev=>addEventListener(ev,touch));
-
-(async()=>{
-  const slow=setTimeout(()=>$('gp').textContent='Está demorando. Recarregue a página para tentar de novo.',15000);
-  try{store=await connect();raw=await store.load();meta=raw.meta||null;clearTimeout(slow);gate()}
-  catch(e){clearTimeout(slow);$('gt').textContent='Não foi possível abrir';$('gp').textContent='Seus dados não foram lidos. Verifique a conexão e recarregue a página.'}
-})();
+const weak=i=>!i.g&&i.p.length<12,rep=i=>!i.g&&items.some(x=>x!==i&&!x.g&&x.p===i.p);
+function social(){$('fp').hidden=$('gen').hidden=$('fg').checked}
+const tests={Todas:()=>true,Pessoal:i=>i.c==='Pessoal',Trabalho:i=>i.c==='Trabalho',Estudo:i=>i.c==='Estudo',Banco:i=>i.c==='Banco',Google:i=>!!i.g,Fracas:weak,Repetidas:rep};
+async function copy(t){try{await navigator.clipboard.writeText(t);$('vmsg').textContent='Copiado'}catch(e){$('vmsg').textContent='Não deu para copiar. Use Mostrar.'}}
+function render(){const q=$('q').value.toLowerCase(),ul=$('list'),ch=$('chips');ul.textContent=ch.textContent='';
+for(const[name,t]of Object.entries(tests)){const b=el('button',name+' ('+items.filter(t).length+')',ch);b.setAttribute('aria-pressed',name===filter);b.onclick=()=>{filter=name;render()}}
+const found=items.filter(i=>tests[filter](i)&&(i.n+' '+i.u).toLowerCase().includes(q)).sort((a,b)=>a.n.localeCompare(b.n));
+if(!found.length)el('li',items.length?'Nada encontrado.':'Seu cofre está vazio.',ul);
+found.forEach(i=>{const li=el('li','',ul);el('b',i.n,li);el('small',[i.c,i.u,i.o].filter(Boolean).join(' / '),li);if(weak(i)||rep(i))el('small',[weak(i)&&'Senha fraca',rep(i)&&'Senha repetida'].filter(Boolean).join(' e '),li).className='warn';
+const code=el('code',i.g?'Entra com Google':'**********',li),r=el('div','',li);r.className='row';
+if(!i.g)el('button','Copiar senha',r).onclick=()=>copy(i.p);if(i.u)el('button','Copiar usuário',r).onclick=()=>copy(i.u);
+const s=el('button','Mostrar',r);s.hidden=!!i.g;s.onclick=()=>{const on=s.textContent==='Mostrar';code.textContent=on?i.p:'**********';s.textContent=on?'Ocultar':'Mostrar'};
+el('button','Editar',r).onclick=()=>edit(i);
+const d=el('button','Excluir',r);d.onclick=async()=>{if(d.textContent==='Excluir'){d.textContent='Confirmar exclusão';return}const{error}=await sb.from('cofre_items').delete().eq('id',i.id);if(error){$('vmsg').textContent='Não foi possível excluir.';return}delete raw[i.id];items=items.filter(x=>x!==i);render()}})}
+function edit(i){editing=i;$('dt').textContent=i?'Editar senha':'Nova senha';$('emsg').textContent='';$('fn').value=i?i.n:'';$('fu').value=i?i.u:'';$('fp').value=i?i.p:'';$('fo').value=i?i.o:'';$('fc').value=i?i.c:'Pessoal';$('fg').checked=!!(i&&i.g);social();$('dlg').showModal()}
+async function save(){const v={n:$('fn').value.trim(),u:$('fu').value.trim(),p:$('fp').value,o:$('fo').value.trim(),c:$('fc').value,g:$('fg').checked};if(v.g)v.p='';if(!v.n||(!v.g&&!v.p)){$('emsg').textContent='Preencha o site e a senha.';return}
+const id=editing?editing.id:'i'+crypto.randomUUID();$('save').disabled=true;
+try{const d=await seal(v,key);await put(id,d);raw[id]=d;items=items.filter(x=>x.id!==id).concat({id,...v});$('dlg').close();render();$('vmsg').textContent='Senha salva'}catch(e){$('emsg').textContent='Não foi possível salvar.'}finally{$('save').disabled=false}}
+function gen(){const set='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*?-_',max=256-256%set.length;let s='';while(s.length<20){const[n]=crypto.getRandomValues(new Uint8Array(1));if(n<max)s+=set[n%set.length]}$('fp').value=s}
+$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(raw)]));a.download='cofre-backup.json';a.click()};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f||raw.meta)return;try{const o=JSON.parse(await f.text());if(!o.meta||!o.meta.salt)throw 0;for(const[id,d]of Object.entries(o))if(id!=='meta')await put(id,d);await put('meta',o.meta);raw=o;gate()}catch(x){$('msg').textContent='Não consegui restaurar esse arquivo.'}};
+$('login').onclick=()=>auth(false);$('signup').onclick=()=>auth(true);$('pw').onkeydown=e=>{if(e.key==='Enter')auth(false)};
+$('enter').onclick=enter;['m1','m2'].forEach(i=>$(i).onkeydown=e=>{if(e.key==='Enter')enter()});
+document.querySelectorAll('.out').forEach(b=>b.onclick=async()=>{await sb.auth.signOut({scope:'local'});location.href=location.origin});
+$('lock').onclick=lock;$('new').onclick=()=>edit(null);$('cancel').onclick=()=>$('dlg').close();$('save').onclick=save;$('gen').onclick=gen;$('q').oninput=render;$('fg').onchange=social;
+['pointerdown','keydown'].forEach(x=>addEventListener(x,touch));
+document.addEventListener('visibilitychange',async()=>{if(document.hidden||!key)return;try{await load();if(!key)return;await decryptAll();render()}catch(e){}});
+sb.auth.getSession().then(({data})=>{if(data.session)open()});
 </script>
 </body>
 </html>
